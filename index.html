@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Zero à Liberdade Financeira</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #9A7A30;
+    --gold-glow: rgba(201,168,76,0.15);
+    --bg-deep: #060810;
+    --bg-card: #0D1120;
+    --bg-card2: #111827;
+    --text-primary: #F0EAD6;
+    --text-muted: #8B96A8;
+    --text-accent: #C9A84C;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'DM Sans', Georgia, sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: .5;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.2; }
+  h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 700; }
+  h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 700; }
+
+  .gold { color: var(--gold); }
+  .gold-line {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  section { position: relative; z-index: 1; }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: #0A0C14;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    transition: all .3s ease;
+    box-shadow: 0 4px 30px rgba(201,168,76,.35);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(201,168,76,.5);
+  }
+
+  .label {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: .35rem .9rem;
+    border-radius: 50px;
+    margin-bottom: 1.2rem;
+    background: rgba(201,168,76,.06);
+  }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 0 4rem;
+    text-align: center;
+    background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(201,168,76,.12) 0%, transparent 70%), var(--bg-deep);
+  }
+
+  #hero .sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 1.5rem auto 2.5rem;
+  }
+
+  .section {
+    padding: 5rem 0;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    background: rgba(201,168,76,.04);
+  }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .benefit-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .benefit-card h3 {
+    color: var(--gold-light);
+    margin: .8rem 0;
+  }
+
+  .list {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .list-item {
+    background: rgba(255,255,255,.03);
+    border-left: 2px solid var(--gold);
+    padding: 1rem 1.2rem;
+  }
+
+  #offer {
+    text-align: center;
+    background: radial-gradient(ellipse 90% 60% at 50% 50%, rgba(201,168,76,.09) 0%, transparent 70%), var(--bg-deep);
+  }
+
+  .price {
+    font-size: 4rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    margin: 1rem 0;
+  }
+
+  footer {
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <div class="container">
+    <div class="label">📊 Resultado do seu diagnóstico financeiro</div>
+
+    <h1>
+      Você não está travado<br>
+      por falta de esforço.<br>
+      <span class="gold-line">Está travado por falta de direção estruturada.</span>
+    </h1>
+
+    <p class="sub">
+      O quiz revelou onde você está. Agora existe um caminho claro para onde você quer chegar — e ele começa com uma decisão inteligente.
+    </p>
+
+    <a href="https://ratixpay.co.mz/checkout.html?produto=5YNQ9T3AN" class="cta-btn">
+      Quero estruturar minha vida financeira agora →
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container fade-in">
+    <div class="card">
+      <div class="label">Com base no seu resultado</div>
+      <h2>O diagnóstico é claro. <span class="gold">A solução também é.</span></h2>
+      <p style="margin-top:1rem;color:var(--text-muted);">
+        Você tem potencial, vontade e capacidade. O que faltava era um sistema estruturado.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg-card);">
+  <div class="container fade-in">
+    <div class="label">Transformação</div>
+    <h2>O que muda na sua vida depois deste guia</h2>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div>🧭</div>
+        <h3>Clareza Financeira</h3>
+        <p>Você entende para onde vai cada valor e começa a controlar sua vida financeira.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div>📈</div>
+        <h3>Primeiros Investimentos</h3>
+        <p>Aprenda como começar a investir mesmo ganhando pouco.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div>🏗️</div>
+        <h3>Sistema Próprio</h3>
+        <p>Crie uma estrutura financeira sustentável para sua realidade.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div>🧘</div>
+        <h3>Paz Mental</h3>
+        <p>Substitua ansiedade financeira por direção e clareza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container fade-in">
+    <div class="label">Conteúdo</div>
+    <h2>O que você vai aprender</h2>
+
+    <div class="list">
+      <div class="list-item">Como organizar suas finanças sem complicação.</div>
+      <div class="list-item">Como criar reserva de emergência.</div>
+      <div class="list-item">Como investir começando do zero.</div>
+      <div class="list-item">Como construir hábitos financeiros duradouros.</div>
+      <div class="list-item">Mentalidade para sair da sobrevivência financeira.</div>
+    </div>
+  </div>
+</section>
+
+<section id="offer" class="section">
+  <div class="container fade-in">
+    <div class="label">Oferta Especial</div>
+
+    <h2>Comece sua virada financeira agora</h2>
+
+    <div class="price">499 MT</div>
+
+    <p style="color:var(--text-muted);margin-bottom:2rem;">
+      Acesso imediato ao ebook completo + garantia de 7 dias.
+    </p>
+
+    <a href="https://ratixpay.co.mz/checkout.html?produto=5YNQ9T3AN" class="cta-btn">
+      Começar agora →
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Do Zero à Liberdade Financeira · Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  const fadeEls = document.querySelectorAll('.fade-in');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+  </html>
